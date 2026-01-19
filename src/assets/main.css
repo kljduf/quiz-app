@@ -1,0 +1,135 @@
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-border: #e2e8f0;
+  --color-primary: #000000; /* Black for primary in light mode */
+  --color-primary-fg: #ffffff;
+  --color-secondary: #64748b;
+  --color-hover: #f1f5f9;
+  
+  --color-correct-bg: #dcfce7;
+  --color-correct-border: #15803d;
+  --color-wrong-bg: #fee2e2;
+  --color-wrong-border: #b91c1c;
+
+  --transition-speed: 0.15s;
+  
+  --radius: 8px;
+  --font-family: 'Inter', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-border: #333333;
+  --color-primary: #ffffff; 
+  --color-primary-fg: #000000;
+  --color-secondary: #94a3b8;
+  --color-hover: #1e1e1e;
+
+  --color-correct-bg: #052e16;
+  --color-correct-border: #22c55e;
+  --color-wrong-bg: #450a0a;
+  --color-wrong-border: #ef4444;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  background: none;
+}
+
+/* Animations */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-speed) ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Utilities */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+    width: 100%;
+}
+
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all var(--transition-speed) ease;
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
+  border: 1px solid var(--color-primary);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  opacity: 0.8;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-outline:hover {
+  background: var(--color-hover);
+}
+
+.btn-icon {
+    padding: 0.5rem;
+    border-radius: 50%;
+}
+
+/* Mode Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+}
