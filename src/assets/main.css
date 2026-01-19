@@ -91,11 +91,11 @@ button {
 
 @media (max-width: 640px) {
     .card {
-        padding: 1rem;
+        padding: 0.5rem;
     }
     
     .container {
-        padding: 0.5rem;
+        padding: 0.0rem; /* Minimal gap from screen edge */
     }
 }
 
