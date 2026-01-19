@@ -255,6 +255,7 @@ function getOptionClass(index) {
 
 .option-text {
   flex: 1;
+  text-align: left;
 }
 
 .status-icon {
